@@ -35,13 +35,7 @@
     // 隐藏推文
     function hideTweet(article) {
         if (!article) return;
-
-        const cell = article.closest('div[data-testid="cellInnerDiv"]');
-        if (cell) {
-            cell.style.display = 'none';
-        } else {
-            article.style.display = 'none';
-        }
+        article.style.display = 'none';
     }
 
     // 扫描当前页面的所有推文
