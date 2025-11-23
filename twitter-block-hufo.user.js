@@ -19,17 +19,8 @@
     function shouldBlockTweet(article) {
         if (!article) return false;
 
-        // 只检查用户名所在的 span 区域，例如：
-        // <span class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3">jell（互fo必回</span>
-        const nameSpans = article.querySelectorAll('span.css-1jxf684');
-        for (const span of nameSpans) {
-            const text = (span.textContent || '').toLowerCase();
-            if (text.includes(KEYWORD.toLowerCase())) {
-                return true;
-            }
-        }
-
-        return false;
+        const text = (article.textContent || '').toLowerCase();
+        return text.includes(KEYWORD.toLowerCase());
     }
 
     // 隐藏推文
